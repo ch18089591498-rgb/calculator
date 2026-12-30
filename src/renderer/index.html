@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>计算器</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="calculator" aria-label="计算器">
+      <section class="display" aria-label="显示区">
+        <div id="expression" class="display__expression" aria-hidden="true">&nbsp;</div>
+        <div
+          id="display"
+          class="display__value"
+          data-size="lg"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          0
+        </div>
+      </section>
+
+      <section id="keys" class="keys" aria-label="按键">
+        <button type="button" class="key key--fn" data-action="clear" data-key="clear" aria-label="清除（Esc）">C</button>
+        <button type="button" class="key key--fn key--backspace" data-action="backspace" data-key="backspace" aria-label="退格（Backspace）">⌫</button>
+        <button type="button" class="key key--fn" data-action="sign" data-key="sign" aria-label="正负号（F9）">±</button>
+        <button type="button" class="key key--op" data-action="operator" data-value="÷" data-key="op-÷" aria-label="除（/）">÷</button>
+
+        <button type="button" class="key key--num" data-action="digit" data-value="7" data-key="digit-7" aria-label="数字 7">7</button>
+        <button type="button" class="key key--num" data-action="digit" data-value="8" data-key="digit-8" aria-label="数字 8">8</button>
+        <button type="button" class="key key--num" data-action="digit" data-value="9" data-key="digit-9" aria-label="数字 9">9</button>
+        <button type="button" class="key key--op" data-action="operator" data-value="×" data-key="op-×" aria-label="乘（*）">×</button>
+
+        <button type="button" class="key key--num" data-action="digit" data-value="4" data-key="digit-4" aria-label="数字 4">4</button>
+        <button type="button" class="key key--num" data-action="digit" data-value="5" data-key="digit-5" aria-label="数字 5">5</button>
+        <button type="button" class="key key--num" data-action="digit" data-value="6" data-key="digit-6" aria-label="数字 6">6</button>
+        <button type="button" class="key key--op" data-action="operator" data-value="-" data-key="op--" aria-label="减（-）">−</button>
+
+        <button type="button" class="key key--num" data-action="digit" data-value="1" data-key="digit-1" aria-label="数字 1">1</button>
+        <button type="button" class="key key--num" data-action="digit" data-value="2" data-key="digit-2" aria-label="数字 2">2</button>
+        <button type="button" class="key key--num" data-action="digit" data-value="3" data-key="digit-3" aria-label="数字 3">3</button>
+        <button type="button" class="key key--op" data-action="operator" data-value="+" data-key="op-+" aria-label="加（+）">+</button>
+
+        <button type="button" class="key key--num key--zero" data-action="digit" data-value="0" data-key="digit-0" aria-label="数字 0">0</button>
+        <button type="button" class="key key--num" data-action="decimal" data-key="decimal" aria-label="小数点（.）">.</button>
+        <button type="button" class="key key--eq" data-action="equals" data-key="equals" aria-label="等于（Enter）">=</button>
+      </section>
+    </main>
+
+    <script src="../core/calculator.js"></script>
+    <script src="keymap.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
