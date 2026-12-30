@@ -1,6 +1,6 @@
 {
   "name": "calculator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "最简四则运算计算器（Windows 桌面版）",
   "author": "Calculator",

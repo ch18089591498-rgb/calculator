@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -9,12 +9,130 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>计算器</title>
     <link rel="icon" href="assets/icon.png" />
+    <script src="theme-init.js"></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="calculator" aria-label="计算器">
+      <header class="topbar">
+        <span class="topbar__title">计算器</span>
+        <div class="topbar__actions">
+          <button
+            type="button"
+            id="history-toggle"
+            class="icon-btn"
+            data-action="toggle-history"
+            aria-label="历史记录"
+            title="历史记录"
+            aria-expanded="false"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l4 2" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="pin-toggle"
+            class="icon-btn"
+            data-action="toggle-pin"
+            aria-label="窗口置顶"
+            title="窗口置顶"
+            aria-pressed="false"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 17v5" />
+              <path
+                d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            data-action="cycle-theme"
+            aria-label="切换主题"
+            title="切换主题"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="settings-toggle"
+            class="icon-btn"
+            data-action="toggle-settings"
+            aria-label="格式设置"
+            title="格式设置"
+            aria-expanded="false"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+              />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
       <section class="display" aria-label="显示区">
-        <div id="expression" class="display__expression" aria-hidden="true">&nbsp;</div>
+        <div class="display__meta">
+          <span id="memory-indicator" class="display__memory" aria-label="记忆中有数值" title="记忆中有数值" hidden>M</span>
+          <div id="expression" class="display__expression" aria-hidden="true">&nbsp;</div>
+        </div>
         <div
           id="display"
           class="display__value"
@@ -27,7 +145,66 @@
         </div>
       </section>
 
+      <section class="memory-row" aria-label="记忆键">
+        <button
+          type="button"
+          class="key key--mem"
+          data-action="memory"
+          data-value="clear"
+          data-key="mem-clear"
+          aria-label="清除记忆（MC）"
+        >
+          MC
+        </button>
+        <button
+          type="button"
+          class="key key--mem"
+          data-action="memory"
+          data-value="recall"
+          data-key="mem-recall"
+          aria-label="读取记忆（MR）"
+        >
+          MR
+        </button>
+        <button
+          type="button"
+          class="key key--mem"
+          data-action="memory"
+          data-value="add"
+          data-key="mem-add"
+          aria-label="记忆加（M+）"
+        >
+          M+
+        </button>
+        <button
+          type="button"
+          class="key key--mem"
+          data-action="memory"
+          data-value="subtract"
+          data-key="mem-sub"
+          aria-label="记忆减（M−）"
+        >
+          M−
+        </button>
+        <button
+          type="button"
+          class="key key--mem"
+          data-action="memory"
+          data-value="store"
+          data-key="mem-store"
+          aria-label="存入记忆（MS）"
+        >
+          MS
+        </button>
+      </section>
+
       <section id="keys" class="keys" aria-label="按键">
+        <!-- 第 1 行：新功能键 -->
+        <button type="button" class="key key--fn key--small" data-action="percent" data-key="percent" aria-label="百分号（%）">%</button>
+        <button type="button" class="key key--fn key--small" data-action="unary" data-value="square" data-key="unary-square" aria-label="平方">x²</button>
+        <button type="button" class="key key--fn key--small" data-action="unary" data-value="sqrt" data-key="unary-sqrt" aria-label="平方根">√x</button>
+        <button type="button" class="key key--fn key--small" data-action="unary" data-value="reciprocal" data-key="unary-reciprocal" aria-label="倒数">1/x</button>
+
         <button type="button" class="key key--fn" data-action="clear" data-key="clear" aria-label="清除（Esc）">C</button>
         <button type="button" class="key key--fn key--backspace" data-action="backspace" data-key="backspace" aria-label="退格（Backspace）">⌫</button>
         <button type="button" class="key key--fn" data-action="sign" data-key="sign" aria-label="正负号（F9）">±</button>
@@ -52,6 +229,79 @@
         <button type="button" class="key key--num" data-action="decimal" data-key="decimal" aria-label="小数点（.）">.</button>
         <button type="button" class="key key--eq" data-action="equals" data-key="equals" aria-label="等于（Enter）">=</button>
       </section>
+
+      <aside id="history-panel" class="side-panel" aria-label="历史记录" hidden>
+        <header class="side-panel__header">
+          <h2 class="side-panel__title">历史记录</h2>
+          <div class="side-panel__actions">
+            <button type="button" id="history-clear" class="text-btn" data-action="clear-history">清空</button>
+            <button type="button" id="history-close" class="icon-btn" data-action="close-history" aria-label="关闭历史记录">×</button>
+          </div>
+        </header>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty" class="history-empty">暂无历史记录</p>
+      </aside>
+
+      <div id="settings-panel" class="overlay" hidden>
+        <section class="panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+          <header class="panel__header">
+            <h2 id="settings-title" class="panel__title">设置</h2>
+            <button type="button" id="settings-close" class="icon-btn" data-action="close-settings" aria-label="关闭设置">×</button>
+          </header>
+          <div class="panel__body">
+            <div class="setting-row">
+              <label for="setting-theme">主题</label>
+              <select id="setting-theme">
+                <option value="light">浅色</option>
+                <option value="dark">深色</option>
+                <option value="system">跟随系统</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="setting-grouping">千分位分隔符</label>
+              <input type="checkbox" id="setting-grouping" />
+            </div>
+            <div class="setting-row">
+              <label for="setting-decimals">小数位</label>
+              <select id="setting-decimals">
+                <option value="auto">自动（最多 12 位）</option>
+                <option value="0">0 位</option>
+                <option value="1">1 位</option>
+                <option value="2">2 位</option>
+                <option value="3">3 位</option>
+                <option value="4">4 位</option>
+                <option value="5">5 位</option>
+                <option value="6">6 位</option>
+                <option value="7">7 位</option>
+                <option value="8">8 位</option>
+                <option value="9">9 位</option>
+                <option value="10">10 位</option>
+                <option value="11">11 位</option>
+                <option value="12">12 位</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="setting-rounding">舍入方式</label>
+              <select id="setting-rounding">
+                <option value="half-up">四舍五入</option>
+                <option value="half-even">银行家舍入（五成双）</option>
+                <option value="up">向上进位（远离零）</option>
+                <option value="down">向下截断（趋向零）</option>
+              </select>
+            </div>
+          </div>
+          <footer class="panel__footer">
+            <button type="button" id="settings-reset" class="text-btn" data-action="reset-settings">恢复默认设置</button>
+          </footer>
+        </section>
+      </div>
+
+      <div id="context-menu" class="context-menu" role="menu" hidden>
+        <button type="button" class="context-menu__item" role="menuitem" data-action="copy">复制结果 <span class="context-menu__hint">Ctrl+C</span></button>
+        <button type="button" class="context-menu__item" role="menuitem" data-action="paste">粘贴 <span class="context-menu__hint">Ctrl+V</span></button>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     </main>
 
     <script src="../core/calculator.js"></script>

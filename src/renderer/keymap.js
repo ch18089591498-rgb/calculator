@@ -1,7 +1,7 @@
 /*
  * 键盘映射：把 KeyboardEvent 转换为计算器动作。
  *
- * 动作格式：{ type: 'digit' | 'decimal' | 'operator' | 'equals' | 'clear' | 'backspace' | 'sign', value? }
+ * 动作格式：{ type: 'digit' | 'decimal' | 'operator' | 'equals' | 'clear' | 'backspace' | 'sign' | 'percent', value? }
  * 优先按 event.code 识别小键盘（不受 NumLock 影响），再按 event.key 识别主键盘。
  */
 (function (root, factory) {
@@ -53,6 +53,7 @@
     }
     if (key === 'Backspace') return { type: 'backspace' };
     if (key === 'F9') return { type: 'sign' };
+    if (key === '%') return { type: 'percent' };
 
     return null;
   }

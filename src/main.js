@@ -1,10 +1,44 @@
 'use strict';
 
 const path = require('node:path');
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, clipboard } = require('electron');
 
 const APP_ID = 'com.local.calculator';
 const APP_TITLE = '计算器';
+const MAX_CLIPBOARD_LENGTH = 100000;
+
+let mainWindow = null;
+
+function registerIpcHandlers() {
+  ipcMain.handle('window:set-always-on-top', (event, flag) => {
+    if (!mainWindow || event.sender !== mainWindow.webContents) return false;
+    mainWindow.setAlwaysOnTop(flag === true);
+    return mainWindow.isAlwaysOnTop();
+  });
+
+  ipcMain.handle('window:get-always-on-top', () => {
+    return mainWindow ? mainWindow.isAlwaysOnTop() : false;
+  });
+
+  ipcMain.handle('clipboard:read', async () => {
+    try {
+      const text = await clipboard.readText();
+      return typeof text === 'string' ? text : '';
+    } catch {
+      return '';
+    }
+  });
+
+  ipcMain.handle('clipboard:write', async (event, text) => {
+    if (typeof text !== 'string') return false;
+    try {
+      await clipboard.writeText(text.slice(0, MAX_CLIPBOARD_LENGTH));
+      return true;
+    } catch {
+      return false;
+    }
+  });
+}
 
 // 打包后使用与安装包快捷方式一致的 AppUserModelID，任务栏分组/固定才正常。
 if (process.platform === 'win32') {
@@ -16,12 +50,10 @@ const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) {
   app.quit();
 } else {
-  let mainWindow = null;
-
   function createWindow() {
     mainWindow = new BrowserWindow({
-      width: 320,
-      height: 480,
+      width: 340,
+      height: 640,
       useContentSize: true,
       resizable: false,
       maximizable: false,
@@ -33,6 +65,7 @@ if (!gotSingleInstanceLock) {
       icon: path.join(__dirname, 'renderer', 'assets', 'icon.png'),
       autoHideMenuBar: true,
       webPreferences: {
+        preload: path.join(__dirname, 'preload.js'),
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
@@ -67,6 +100,7 @@ if (!gotSingleInstanceLock) {
   });
 
   app.whenReady().then(() => {
+    registerIpcHandlers();
     Menu.setApplicationMenu(null);
     createWindow();
   });

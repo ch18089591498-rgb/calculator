@@ -44,6 +44,26 @@ test('带 Ctrl / Alt / Meta 的组合键不拦截', () => {
   assert.equal(mapKey({ key: 'v', code: 'KeyV', metaKey: true }), null);
 });
 
+test('百分号键映射为 percent（Shift+5 或直接 %）', () => {
+  assert.deepEqual(mapKey({ key: '%', code: 'Digit5', shiftKey: true }), { type: 'percent' });
+  assert.deepEqual(mapKey({ key: '%', code: 'Digit5' }), { type: 'percent' });
+  // 带修饰键仍是组合键，不拦截
+  assert.equal(mapKey({ key: '%', code: 'Digit5', ctrlKey: true }), null);
+  assert.equal(mapKey({ key: '%', code: 'Digit5', altKey: true }), null);
+  assert.equal(mapKey({ key: '%', code: 'Digit5', metaKey: true }), null);
+});
+
+test('复制、粘贴等 Ctrl 组合键仍返回 null', () => {
+  assert.equal(mapKey({ key: 'c', code: 'KeyC', ctrlKey: true }), null);
+  assert.equal(mapKey({ key: 'C', code: 'KeyC', ctrlKey: true }), null);
+  assert.equal(mapKey({ key: 'v', code: 'KeyV', ctrlKey: true }), null);
+  assert.equal(mapKey({ key: 'x', code: 'KeyX', ctrlKey: true }), null);
+  assert.equal(mapKey({ key: 'a', code: 'KeyA', ctrlKey: true }), null);
+  assert.equal(mapKey({ key: 'Insert', code: 'Insert', ctrlKey: true }), null);
+  assert.equal(mapKey({ key: 'Insert', code: 'Insert', shiftKey: true }), null);
+  assert.equal(mapKey({ key: 'v', code: 'KeyV', metaKey: true }), null);
+});
+
 test('未映射的按键返回 null', () => {
   assert.equal(mapKey({ key: ',', code: 'Comma' }), null);
   assert.equal(mapKey({ key: 'a', code: 'KeyA' }), null);
